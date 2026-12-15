@@ -221,3 +221,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node.js / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+
+# Secrets & Keys
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+.env.*
+
+# Large Geospatial / SAR Datasets
+data/raw/
+datasets/
+*.tif
+*.tiff
+*.nc
+*.hdf
+*.h5
+*.safe/
+*.zip
+*.tar.gz
