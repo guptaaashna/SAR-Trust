@@ -101,14 +101,14 @@ export function Layout() {
         </nav>
 
         {!collapsed && (
-          <div className="p-3 m-3 rounded-xl bg-[#111D30] border border-slate-800/90 space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>RBAC ROLE</span>
-              <span className="text-[#00D9FF]">TLS 1.3</span>
+          <div className="p-3 m-3 rounded-xl bg-[#111D30] border border-slate-800/90 space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-sans text-slate-400">
+              <span>Active Role</span>
+              <span className="font-mono text-[#00D9FF]">TLS 1.3</span>
             </div>
-            <div className="text-xs font-medium text-slate-200 truncate">{rbacRole}</div>
-            <div className="pt-1 border-t border-slate-800/80 text-[10px] font-mono text-slate-400">
-              SIMULATED TELEMETRY &amp; ML
+            <div className="text-xs font-medium text-slate-100">{rbacRole}</div>
+            <div className="pt-1.5 border-t border-slate-800/80 text-[11px] font-sans text-slate-400">
+              Simulated Telemetry &amp; ML
             </div>
           </div>
         )}
@@ -175,21 +175,21 @@ export function Layout() {
             </div>
 
             <StatusBadge
-              label={`MODE: ${currentMode}`}
+              label={`Mode: ${currentMode}`}
               tone={currentMode}
               pulse={currentMode !== 'GROUND'}
             />
 
-            <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded bg-slate-800/80 border border-slate-700 text-[10px] font-mono text-slate-400">
-              SIMULATED PROTOTYPE
+            <span className="hidden xl:inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-800/70 border border-slate-700/80 text-[11px] font-sans text-slate-300">
+              Simulated Prototype
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Global Scenario Selector */}
             <div className="flex items-center gap-2">
-              <label htmlFor="global-scenario" className="text-[11px] font-mono text-slate-400 hidden sm:inline">
-                SCENARIO
+              <label htmlFor="global-scenario" className="text-xs font-sans text-slate-400 hidden sm:inline">
+                Scenario
               </label>
               <select
                 id="global-scenario"
@@ -256,13 +256,13 @@ export function Layout() {
               {notifOpen && (
                 <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl bg-[#0B1221] border border-slate-700 shadow-2xl z-50 overflow-hidden">
                   <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-                    <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
+                    <span className="text-xs font-display font-semibold text-slate-200">
                       Mission Notifications ({notifications.length})
                     </span>
                     <button
                       type="button"
                       onClick={markAllNotificationsRead}
-                      className="text-[11px] font-mono text-[#00D9FF] hover:underline"
+                      className="text-xs font-sans text-[#00D9FF] hover:underline"
                     >
                       Mark all read
                     </button>
@@ -300,8 +300,8 @@ export function Layout() {
               <StatusBadge label={scenario.name} tone={scenario.severity} pulse />
               <span className="text-slate-200">{scenario.description}</span>
             </div>
-            <span className="font-mono text-[11px] opacity-85">
-              DATA SOURCE: {scenario.dataSource}
+            <span className="text-xs font-sans text-slate-300">
+              Data Source: <span className="font-medium text-white">{scenario.dataSource}</span>
             </span>
           </div>
         )}

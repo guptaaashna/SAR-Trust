@@ -22,10 +22,10 @@ export function StatusBadge({ label, tone = 'neutral', pulse = false, className 
   const styles = TONE_MAP[key] || TONE_MAP.neutral;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium uppercase tracking-wider border ${styles} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-sans font-medium whitespace-nowrap border ${styles} ${className}`}
     >
       {pulse && (
-        <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+        <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse shrink-0" />
       )}
       {label}
     </span>

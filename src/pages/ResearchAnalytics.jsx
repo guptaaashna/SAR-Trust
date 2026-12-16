@@ -80,7 +80,7 @@ export function ResearchAnalytics() {
         matrixMode === 'trust'
           ? 'Trust-Aware SAR-Trust Confusion Matrix (Simulated)'
           : 'Unsecured SAR Fallback Confusion Matrix (Simulated)',
-      font: { size: 13, color: '#E2E8F0' },
+      font: { size: 13, color: '#E2E8F0', family: 'Space Grotesk, sans-serif' },
     },
     annotations: zMatrix.flatMap((row, rIdx) =>
       row.map((val, cIdx) => ({
@@ -88,7 +88,7 @@ export function ResearchAnalytics() {
         y: ['True: Low', 'True: Mod', 'True: High'][rIdx],
         text: String(val),
         showarrow: false,
-        font: { color: val > 100 ? '#070B14' : '#F8FAFC', size: 12, family: 'JetBrains Mono' },
+        font: { color: val > 100 ? '#070B14' : '#F8FAFC', size: 12, family: 'IBM Plex Mono' },
       }))
     ),
   };
@@ -97,11 +97,11 @@ export function ResearchAnalytics() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-widest text-[#00D9FF] mb-1">
-            EXPERIMENTAL EVALUATION · SIMULATED BENCHMARKS
+          <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
+            Experimental Evaluation · Simulated Benchmarks
           </div>
-          <h1 className="text-2xl font-display font-bold text-white">Research Analytics</h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <h1 className="text-2xl font-display font-bold tracking-tight text-white">Research Analytics</h1>
+          <p className="text-sm font-sans text-slate-400 mt-1">
             Simulated comparison of Ground-Only, Unsecured SAR Fallback, and Trust-Aware SAR-Trust architectures (RF, XGBoost, QRF).
           </p>
         </div>
@@ -109,7 +109,7 @@ export function ResearchAnalytics() {
         <button
           type="button"
           onClick={handleExportCsv}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#00D9FF]/15 hover:bg-[#00D9FF]/25 text-[#00D9FF] border border-[#00D9FF]/40 text-xs font-mono font-medium transition"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#00D9FF]/15 hover:bg-[#00D9FF]/25 text-[#00D9FF] border border-[#00D9FF]/40 text-xs font-sans font-medium transition shrink-0"
         >
           <Download className="w-4 h-4" />
           <span>Export CSV</span>
@@ -117,17 +117,17 @@ export function ResearchAnalytics() {
       </div>
 
       {/* Key Metrics Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'F1-Score (SAR-Trust)', value: '94.2%', sub: '+14.3% vs Unsecured' },
           { label: 'Attack Detection Rate', value: '98.7%', sub: 'Ed25519 + Replay + Forensics' },
           { label: 'Early-Warning Lead Time', value: '42 min', sub: 'IForest + One-Class SVM' },
           { label: 'Fallback Switch Latency', value: '2.3 s', sub: 'Archive Pre-Staged' },
         ].map((m) => (
-          <div key={m.label} className="sar-panel rounded-xl p-4">
-            <div className="text-xs font-mono text-slate-400 uppercase">{m.label}</div>
-            <div className="text-2xl font-mono font-bold text-[#00D9FF] mt-1">{m.value}</div>
-            <div className="text-[11px] text-slate-400 mt-1">{m.sub}</div>
+          <div key={m.label} className="sar-panel rounded-xl p-4 flex flex-col justify-between gap-2">
+            <div className="text-xs font-sans text-slate-400">{m.label}</div>
+            <div className="text-2xl font-mono font-bold text-[#00D9FF] tabular-nums">{m.value}</div>
+            <div className="text-xs font-sans text-slate-400">{m.sub}</div>
           </div>
         ))}
       </div>
@@ -139,7 +139,7 @@ export function ResearchAnalytics() {
             <h2 className="text-sm font-display font-semibold text-white">
               Approach Comparison (Accuracy, F1, Attack Detection)
             </h2>
-            <StatusBadge label="SIMULATED" tone="cyan" />
+            <StatusBadge label="Simulated" tone="cyan" />
           </div>
           <div className="h-[290px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -158,7 +158,7 @@ export function ResearchAnalytics() {
         </div>
 
         <div className="xl:col-span-6 sar-panel rounded-xl p-5 flex flex-col">
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h2 className="text-sm font-display font-semibold text-white">
               Interactive Confusion Matrix (Plotly.js)
             </h2>
@@ -166,7 +166,7 @@ export function ResearchAnalytics() {
               <button
                 type="button"
                 onClick={() => setMatrixMode('trust')}
-                className={`px-2 py-1 rounded text-[11px] font-mono ${
+                className={`px-2.5 py-1 rounded text-xs font-sans font-medium ${
                   matrixMode === 'trust' ? 'bg-[#00D9FF]/20 text-[#00D9FF]' : 'text-slate-400'
                 }`}
               >
@@ -175,7 +175,7 @@ export function ResearchAnalytics() {
               <button
                 type="button"
                 onClick={() => setMatrixMode('unsecured')}
-                className={`px-2 py-1 rounded text-[11px] font-mono ${
+                className={`px-2.5 py-1 rounded text-xs font-sans font-medium ${
                   matrixMode === 'unsecured' ? 'bg-amber-500/20 text-amber-300' : 'text-slate-400'
                 }`}
               >
@@ -197,30 +197,32 @@ export function ResearchAnalytics() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400 font-mono">
-                <th className="py-2 pr-4">FRAMEWORK</th>
-                <th className="py-2 pr-4">ACCURACY</th>
-                <th className="py-2 pr-4">PRECISION</th>
-                <th className="py-2 pr-4">RECALL</th>
-                <th className="py-2 pr-4">F1-SCORE</th>
-                <th className="py-2 pr-4">MAE</th>
-                <th className="py-2 pr-4">RMSE</th>
-                <th className="py-2 pr-4">ATTACK DET.</th>
-                <th className="py-2">FALLBACK LATENCY</th>
+              <tr className="border-b border-slate-800 text-slate-400 font-sans font-medium">
+                <th className="py-2.5 pr-4">Framework</th>
+                <th className="py-2.5 pr-4">Accuracy</th>
+                <th className="py-2.5 pr-4">Precision</th>
+                <th className="py-2.5 pr-4">Recall</th>
+                <th className="py-2.5 pr-4">F1-Score</th>
+                <th className="py-2.5 pr-4">MAE</th>
+                <th className="py-2.5 pr-4">RMSE</th>
+                <th className="py-2.5 pr-4">Attack Det.</th>
+                <th className="py-2.5">Fallback Latency</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 font-mono">
+            <tbody className="divide-y divide-slate-800/60">
               {RESEARCH_BENCHMARKS.frameworks.map((f) => (
                 <tr key={f.name} className="hover:bg-slate-800/30">
                   <td className="py-2.5 pr-4 font-sans font-semibold text-white">{f.name}</td>
-                  <td className="py-2.5 pr-4 text-slate-200">{f.accuracy}%</td>
-                  <td className="py-2.5 pr-4 text-slate-200">{f.precision}%</td>
-                  <td className="py-2.5 pr-4 text-slate-200">{f.recall}%</td>
-                  <td className="py-2.5 pr-4 text-[#00D9FF] font-bold">{f.f1}%</td>
-                  <td className="py-2.5 pr-4 text-slate-300">{f.mae}</td>
-                  <td className="py-2.5 pr-4 text-slate-300">{f.rmse}</td>
-                  <td className="py-2.5 pr-4 text-emerald-400">{f.attackDetection}%</td>
-                  <td className="py-2.5 text-slate-300">{f.fallbackLatencySec ? `${f.fallbackLatencySec}s` : 'N/A'}</td>
+                  <td className="py-2.5 pr-4 font-mono text-slate-200 tabular-nums">{f.accuracy}%</td>
+                  <td className="py-2.5 pr-4 font-mono text-slate-200 tabular-nums">{f.precision}%</td>
+                  <td className="py-2.5 pr-4 font-mono text-slate-200 tabular-nums">{f.recall}%</td>
+                  <td className="py-2.5 pr-4 font-mono text-[#00D9FF] font-bold tabular-nums">{f.f1}%</td>
+                  <td className="py-2.5 pr-4 font-mono text-slate-300 tabular-nums">{f.mae}</td>
+                  <td className="py-2.5 pr-4 font-mono text-slate-300 tabular-nums">{f.rmse}</td>
+                  <td className="py-2.5 pr-4 font-mono text-emerald-400 tabular-nums">{f.attackDetection}%</td>
+                  <td className="py-2.5 font-mono text-slate-300 tabular-nums">
+                    {f.fallbackLatencySec ? `${f.fallbackLatencySec}s` : 'N/A'}
+                  </td>
                 </tr>
               ))}
             </tbody>

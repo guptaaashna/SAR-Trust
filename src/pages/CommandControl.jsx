@@ -73,16 +73,16 @@ export function CommandControl() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-widest text-[#00D9FF] mb-1">
-            GROUND UPLINK &amp; TASKING · SIMULATED ED25519
+          <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
+            Ground Uplink &amp; Tasking · Simulated Ed25519
           </div>
-          <h1 className="text-2xl font-display font-bold text-white">Command &amp; Control</h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <h1 className="text-2xl font-display font-bold tracking-tight text-white">Command &amp; Control</h1>
+          <p className="text-sm font-sans text-slate-400 mt-1">
             Generate authenticated SAR acquisition commands, compute SHA-256 digests, and track onboard execution lifecycle.
           </p>
         </div>
         <StatusBadge
-          label={scenario.ttcOnline ? 'TT&C UPLINK READY' : 'TT&C OFFLINE (COMMANDS QUEUED)'}
+          label={scenario.ttcOnline ? 'TT&C Uplink Ready' : 'TT&C Offline (Queued)'}
           tone={scenario.ttcOnline ? 'secure' : 'warning'}
         />
       </div>
@@ -96,11 +96,11 @@ export function CommandControl() {
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">TARGET AOI PRESET</label>
+            <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">Target AOI Preset</label>
             <select
               value={targetAoi}
               onChange={(e) => handlePresetChange(e.target.value)}
-              className="w-full bg-[#070B14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#00D9FF]"
+              className="w-full bg-[#070B14] border border-slate-700 rounded-lg px-3 py-2 text-sm font-sans text-white focus:outline-none focus:border-[#00D9FF]"
             >
               {AOI_PRESETS.map((p) => (
                 <option key={p.name} value={p.name}>
@@ -112,7 +112,7 @@ export function CommandControl() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">LATITUDE (°N)</label>
+              <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">Latitude (°N)</label>
               <input
                 type="number"
                 step="0.01"
@@ -122,7 +122,7 @@ export function CommandControl() {
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">LONGITUDE (°E)</label>
+              <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">Longitude (°E)</label>
               <input
                 type="number"
                 step="0.01"
@@ -134,7 +134,7 @@ export function CommandControl() {
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">ACQUISITION WINDOW (UTC)</label>
+            <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">Acquisition Window (UTC)</label>
             <input
               type="text"
               value={windowUtc}
@@ -145,23 +145,23 @@ export function CommandControl() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">PRIORITY</label>
+              <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">Priority</label>
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full bg-[#070B14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"
+                className="w-full bg-[#070B14] border border-slate-700 rounded-lg px-3 py-2 text-sm font-sans text-white"
               >
-                <option value="EMERGENCY">EMERGENCY</option>
-                <option value="HIGH">HIGH</option>
-                <option value="ROUTINE">ROUTINE</option>
+                <option value="EMERGENCY">Emergency</option>
+                <option value="HIGH">High</option>
+                <option value="ROUTINE">Routine</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">SAR MODE</label>
+              <label className="block text-xs font-sans font-medium text-slate-300 mb-1.5">SAR Sensor Mode</label>
               <select
                 value={mode}
                 onChange={(e) => setMode(e.target.value)}
-                className="w-full bg-[#070B14] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"
+                className="w-full bg-[#070B14] border border-slate-700 rounded-lg px-3 py-2 text-sm font-sans text-white"
               >
                 <option value="IW_VV_VH">IW (VV+VH)</option>
                 <option value="SM_HH">Stripmap (HH)</option>
@@ -173,7 +173,7 @@ export function CommandControl() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#00D9FF] hover:bg-[#00D9FF]/90 text-[#070B14] font-semibold text-sm transition shadow-[0_0_20px_rgba(0,217,255,0.25)]"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#00D9FF] hover:bg-[#00D9FF]/90 text-[#070B14] font-sans font-semibold text-sm transition shadow-[0_0_20px_rgba(0,217,255,0.25)]"
           >
             <Send className="w-4 h-4" />
             <span>{submitting ? 'Signing & Queuing...' : 'Sign & Uplink Command'}</span>
@@ -182,32 +182,34 @@ export function CommandControl() {
 
         {/* JSON Packet Preview & Crypto Inspector */}
         <div className="xl:col-span-7 sar-panel rounded-xl p-5 flex flex-col gap-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-display font-semibold text-white">
               <KeyRound className="w-4 h-4 text-[#8B5CF6]" />
               <span>JSON Packet Preview &amp; Cryptographic Envelope</span>
             </div>
-            <StatusBadge label="SHA-256 + Ed25519 (SIM)" tone="purple" />
+            <StatusBadge label="SHA-256 + Ed25519 (Sim)" tone="purple" />
           </div>
 
-          <pre className="p-4 rounded-lg bg-[#070B14] border border-slate-800 text-xs font-mono text-[#00D9FF] overflow-x-auto">
+          <pre className="p-4 rounded-lg bg-[#070B14] border border-slate-800 text-xs font-mono text-[#00D9FF] overflow-x-auto leading-relaxed">
             {JSON.stringify(packetPreview, null, 2)}
           </pre>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             <div className="p-3 rounded-lg bg-[#070B14]/80 border border-slate-800">
-              <div className="flex items-center gap-1.5 font-mono text-slate-400 mb-1">
+              <div className="flex items-center gap-1.5 font-sans font-medium text-slate-300 mb-1.5">
                 <Lock className="w-3.5 h-3.5 text-emerald-400" />
-                <span>LIVE SHA-256 DIGEST (WEBCRYPTO)</span>
+                <span>Live SHA-256 Digest (WebCrypto)</span>
               </div>
-              <div className="font-mono text-emerald-400 break-all">{previewHash || 'Computing...'}</div>
+              <div className="font-mono text-emerald-400 break-all leading-relaxed">
+                {previewHash || 'Computing...'}
+              </div>
             </div>
             <div className="p-3 rounded-lg bg-[#070B14]/80 border border-slate-800">
-              <div className="flex items-center gap-1.5 font-mono text-slate-400 mb-1">
+              <div className="flex items-center gap-1.5 font-sans font-medium text-slate-300 mb-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#8B5CF6]" />
-                <span>SIMULATED ED25519 SIGNATURE</span>
+                <span>Simulated Ed25519 Signature</span>
               </div>
-              <div className="font-mono text-[#C4B5FD] break-all">
+              <div className="font-mono text-[#C4B5FD] break-all leading-relaxed">
                 {previewHash ? simulateEd25519Signature(previewHash) : 'Pending...'}
               </div>
             </div>
@@ -229,14 +231,14 @@ export function CommandControl() {
                 className="p-4 rounded-xl bg-[#070B14]/75 border border-slate-800/90 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="font-mono text-sm font-bold text-[#00D9FF]">{cmd.id}</span>
-                    <span className="text-sm font-medium text-white">{cmd.targetAoi}</span>
+                    <span className="text-sm font-sans font-medium text-white">{cmd.targetAoi}</span>
                     <span className="text-xs font-mono text-slate-400">
                       ({cmd.lat}°, {cmd.lon}°) · {cmd.mode}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <StatusBadge
                       label={cmd.priority}
                       tone={cmd.priority === 'EMERGENCY' ? 'threat' : cmd.priority === 'HIGH' ? 'warning' : 'cyan'}
@@ -246,28 +248,34 @@ export function CommandControl() {
                 </div>
 
                 {/* Lifecycle stepper */}
-                <div className="grid grid-cols-7 gap-1.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5">
                   {LIFECYCLE_STEPS.map((step, idx) => {
                     const done = idx <= currentIdx;
                     return (
                       <div
                         key={step}
-                        className={`text-center py-1 px-1 rounded text-[10px] font-mono border ${
+                        className={`text-center py-1.5 px-2 rounded text-[11px] font-sans font-medium border ${
                           done
                             ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
                             : 'bg-slate-900/70 border-slate-800 text-slate-500'
                         }`}
                       >
-                        {step}
+                        {step.charAt(0) + step.slice(1).toLowerCase()}
                       </div>
                     );
                   })}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
-                  <span>SHA-256: {cmd.sha256.slice(0, 24)}...</span>
-                  <span>NONCE: {cmd.nonce}</span>
-                  <span>ISSUED: {cmd.createdAt.replace('T', ' ').slice(0, 19)}Z</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                  <span>
+                    SHA-256: <span className="font-mono text-slate-300">{cmd.sha256.slice(0, 24)}...</span>
+                  </span>
+                  <span>
+                    Nonce: <span className="font-mono text-slate-300">{cmd.nonce}</span>
+                  </span>
+                  <span>
+                    Issued: <span className="font-mono text-slate-300">{cmd.createdAt.replace('T', ' ').slice(0, 19)}Z</span>
+                  </span>
                 </div>
               </div>
             );

@@ -68,7 +68,13 @@ export function SimulationProvider({ children }) {
     }
   }, []);
 
-  const [scenarioId, setScenarioId] = useState(savedPrefs.scenarioId || 'normal');
+  const initialScenarioId =
+    savedPrefs.scenarioId && SCENARIOS[savedPrefs.scenarioId]
+      ? savedPrefs.scenarioId
+      : 'normal';
+
+  const [scenarioId, setScenarioId] = useState(initialScenarioId);
+  const [sarValidationTestActive, setSarValidationTestActive] = useState(false);
   const [isRunning, setIsRunning] = useState(true);
   const [hasStarted, setHasStarted] = useState(true);
   const [tickCount, setTickCount] = useState(0);
@@ -171,19 +177,19 @@ export function SimulationProvider({ children }) {
     ]);
   };
 
-  // Compute evaluated SAR archive with any manual overrides or scenario-injected tampering
+  // Compute evaluated SAR archive with any manual overrides or validation-lab tampering
   const sarArchive = useMemo(() => {
     return INITIAL_SAR_ARCHIVE.map((scene, idx) => {
-      const isTamperScenario =
-        scenarioId === 'sar_manipulation' || scenarioId === 'replay_attack';
+      const isReplayScenario = scenarioId === 'replay_attack';
+      const isValidationTamper = sarValidationTestActive;
 
       const effectiveChecks = {
         ...scene.securityChecks,
-        ...(isTamperScenario && idx === 0
+        ...((isReplayScenario || isValidationTamper) && idx === 0
           ? {
-              signatureValid: scenarioId !== 'sar_manipulation',
-              hashValid: scenarioId !== 'sar_manipulation',
-              replayValid: scenarioId !== 'replay_attack',
+              signatureValid: !isValidationTamper,
+              hashValid: !isValidationTamper,
+              replayValid: !isReplayScenario,
             }
           : {}),
       };
@@ -205,7 +211,7 @@ export function SimulationProvider({ children }) {
         decisionReason: evaluation.reason,
       };
     });
-  }, [scenarioId, sarOverrides]);
+  }, [scenarioId, sarOverrides, sarValidationTestActive]);
 
   const activeSarScene = useMemo(
     () => sarArchive.find((s) => s.id === activeSarId) || sarArchive[0],
@@ -220,7 +226,7 @@ export function SimulationProvider({ children }) {
   );
 
   const currentMode = useMemo(() => {
-    if (scenarioId === 'complete_unavailability' || scenarioId === 'sar_manipulation' || scenarioId === 'replay_attack') {
+    if (scenarioId === 'complete_unavailability' || scenarioId === 'replay_attack') {
       return 'ABSTAIN';
     }
     return resolveForecastMode({
@@ -235,6 +241,9 @@ export function SimulationProvider({ children }) {
     if (!SCENARIOS[newId]) return;
     const next = SCENARIOS[newId];
     setScenarioId(newId);
+    if (newId === 'normal') {
+      setSarValidationTestActive(false);
+    }
     setTelemetryHistory(buildInitialTelemetry(next));
     pushNotification(
       `Scenario: ${next.name}`,
@@ -345,6 +354,7 @@ export function SimulationProvider({ children }) {
     setIsRunning(false);
     setHasStarted(true);
     setScenarioId('normal');
+    setSarValidationTestActive(false);
     setSarOverrides({});
     setCommands(INITIAL_COMMANDS);
     setTelemetryHistory(buildInitialTelemetry(SCENARIOS.normal));
@@ -410,6 +420,31 @@ export function SimulationProvider({ children }) {
     );
   };
 
+  const runSarManipulationTest = () => {
+    setSarValidationTestActive(true);
+    pushNotification(
+      'SAR Validation Test: Tamper Probe',
+      'Simulated SAR manipulation injected in Cybersecurity Centre. Mandatory security override quarantined compromised probe.',
+      'threat'
+    );
+    pushAuditLog(
+      rbacRole.toUpperCase().replace(/\s+/g, '_'),
+      'SAR_MANIPULATION_VALIDATION',
+      'ALERT',
+      'Simulated SHA-256 & Ed25519 failure on SAR test probe; trust score overridden to QUARANTINE.'
+    );
+  };
+
+  const clearSarManipulationTest = () => {
+    setSarValidationTestActive(false);
+    pushAuditLog(
+      rbacRole.toUpperCase().replace(/\s+/g, '_'),
+      'SAR_VALIDATION_CLEARED',
+      'PASS',
+      'Cleared SAR manipulation validation probe; archive verification restored.'
+    );
+  };
+
   const markAllNotificationsRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   };
@@ -435,6 +470,9 @@ export function SimulationProvider({ children }) {
     activeSarScene,
     setActiveSarId,
     setSarDecision,
+    sarValidationTestActive,
+    runSarManipulationTest,
+    clearSarManipulationTest,
     currentMode,
     trustedSarAvailable,
     rbacRole,

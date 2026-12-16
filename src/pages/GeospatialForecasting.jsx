@@ -50,7 +50,7 @@ const FLOOD_ZONES = [
 ];
 
 export function GeospatialForecasting() {
-  const { currentMode, scenario, activeSarScene } = useSimulation();
+  const { currentMode, activeSarScene } = useSimulation();
   const [showSarLayer, setShowSarLayer] = useState(true);
   const [showFloodExtent, setShowFloodExtent] = useState(true);
 
@@ -66,7 +66,6 @@ export function GeospatialForecasting() {
         horizon: h,
         rf,
         xgb,
-        qrfBand: [Math.max(0, +(xgb - spread).toFixed(2)), Math.min(1, +(xgb + spread).toFixed(2))],
         qrfUpper: Math.min(1, +(xgb + spread).toFixed(2)),
         qrfLower: Math.max(0, +(xgb - spread).toFixed(2)),
       };
@@ -77,23 +76,23 @@ export function GeospatialForecasting() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-widest text-[#00D9FF] mb-1">
-            FLOOD RISK &amp; UNCERTAINTY · SIMULATED RF / XGBOOST / QRF
+          <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
+            Flood Risk &amp; Uncertainty · Simulated RF / XGBoost / QRF
           </div>
-          <h1 className="text-2xl font-display font-bold text-white">Geospatial Forecasting</h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <h1 className="text-2xl font-display font-bold tracking-tight text-white">Geospatial Forecasting</h1>
+          <p className="text-sm font-sans text-slate-400 mt-1">
             Interactive flood-risk mapping and ensemble forecasts with automatic Ground, SAR Fallback, and Abstain mode switching.
           </p>
         </div>
-        <StatusBadge label={`FORECAST MODE: ${currentMode}`} tone={currentMode} pulse={currentMode !== 'GROUND'} />
+        <StatusBadge label={`Forecast Mode: ${currentMode}`} tone={currentMode} pulse={currentMode !== 'GROUND'} />
       </div>
 
       {/* Abstain Alert */}
       {isAbstain && (
         <div className="p-4 rounded-xl bg-red-500/15 border border-red-500/45 flex items-start gap-3">
           <AlertOctagon className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-          <div className="text-xs text-red-100 leading-relaxed">
-            <strong className="text-red-300">SAFE ABSTAIN ACTIVE — FORECASTING DISABLED:</strong>{' '}
+          <div className="text-xs font-sans text-red-100 leading-relaxed">
+            <strong className="text-red-300">Safe Abstain Active — Forecasting Disabled:</strong>{' '}
             Neither trustworthy primary ground observations nor verified archived SAR imagery are available.
             SAR-Trust withholds flood-risk predictions rather than issuing compromised or hallucinated outputs.
           </div>
@@ -102,17 +101,19 @@ export function GeospatialForecasting() {
 
       {/* Map + Layer Controls */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <div className="xl:col-span-7 sar-panel rounded-xl p-4 space-y-3">
+        <div className="xl:col-span-7 sar-panel rounded-xl p-4 space-y-3 flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-display font-semibold text-white">
               <MapIcon className="w-4 h-4 text-[#00D9FF]" />
-              <span>Brahmaputra Basin Sector B4 (26.14°N, 91.74°E)</span>
+              <span>
+                Brahmaputra Basin Sector B4 (<span className="font-mono text-xs text-slate-300">26.14°N, 91.74°E</span>)
+              </span>
             </div>
-            <div className="flex items-center gap-2 text-xs">
+            <div className="flex items-center gap-2 text-xs font-sans">
               <button
                 type="button"
                 onClick={() => setShowSarLayer((v) => !v)}
-                className={`px-2.5 py-1 rounded border font-mono ${
+                className={`px-2.5 py-1 rounded border font-medium transition ${
                   showSarLayer ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-[#C4B5FD]' : 'border-slate-700 text-slate-400'
                 }`}
               >
@@ -121,7 +122,7 @@ export function GeospatialForecasting() {
               <button
                 type="button"
                 onClick={() => setShowFloodExtent((v) => !v)}
-                className={`px-2.5 py-1 rounded border font-mono ${
+                className={`px-2.5 py-1 rounded border font-medium transition ${
                   showFloodExtent ? 'bg-[#00D9FF]/20 border-[#00D9FF] text-[#00D9FF]' : 'border-slate-700 text-slate-400'
                 }`}
               >
@@ -153,10 +154,10 @@ export function GeospatialForecasting() {
                   }}
                 >
                   <Popup>
-                    <div className="text-xs font-mono">
-                      <strong>Archived SAR Swath:</strong> {activeSarScene.id}
+                    <div className="text-xs font-sans">
+                      <strong>Archived SAR Swath:</strong> <span className="font-mono">{activeSarScene.id}</span>
                       <br />
-                      Trust Score: {activeSarScene.trustScore.toFixed(1)}
+                      Trust Score: <span className="font-mono">{activeSarScene.trustScore.toFixed(1)}</span>
                     </div>
                   </Popup>
                 </Circle>
@@ -175,7 +176,7 @@ export function GeospatialForecasting() {
                     }}
                   >
                     <Popup>
-                      <div className="text-xs">
+                      <div className="text-xs font-sans">
                         <strong>{z.name}</strong>
                         <br />
                         Simulated Risk: {z.risk} ({currentMode})
@@ -192,7 +193,7 @@ export function GeospatialForecasting() {
           <div className="sar-panel rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
               <h2 className="text-sm font-display font-semibold text-white">ERA5 Rainfall History (mm/day)</h2>
-              <span className="text-[11px] font-mono text-slate-400">SIMULATED</span>
+              <span className="text-xs font-sans text-slate-400">Simulated</span>
             </div>
             <div className="h-[140px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -217,8 +218,8 @@ export function GeospatialForecasting() {
 
             {isAbstain ? (
               <div className="h-[175px] rounded-lg bg-[#070B14] border border-red-500/30 flex items-center justify-center text-center p-4">
-                <div className="text-xs font-mono text-red-300">
-                  FORECAST OUTPUT WITHHELD (MODE: ABSTAIN)
+                <div className="text-xs font-sans font-medium text-red-300">
+                  Forecast Output Withheld (Mode: <span className="font-mono">ABSTAIN</span>)
                 </div>
               </div>
             ) : (
