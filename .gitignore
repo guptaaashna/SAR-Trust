@@ -248,3 +248,9 @@ datasets/
 *.safe/
 *.zip
 *.tar.gz
+
+backend/device_secret.key
+
+backend/logs/
+backend/__pycache__/
+.venv/
