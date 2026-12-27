@@ -254,3 +254,11 @@ backend/device_secret.key
 backend/logs/
 backend/__pycache__/
 .venv/
+
+# ML generated artifacts
+ml/models/*
+ml/results/*
+*.joblib
+*.pkl
+*.onnx
+__pycache__/

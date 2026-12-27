@@ -1,0 +1,28 @@
+{
+    "random_state": 42,
+    "sensor_model": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 100,
+        "features": [
+            "heartbeat",
+            "water_level_missing",
+            "level_change",
+            "rolling_std"
+        ],
+        "target": "scenario"
+    },
+    "sar_model": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 100,
+        "features": [
+            "VV",
+            "VH",
+            "VV_minus_VH"
+        ],
+        "target": "label"
+    },
+    "forecast_model": {
+        "algorithm": "GradientBoostingRegressor",
+        "forecast_horizon_days": 1
+    }
+}
