@@ -1,4 +1,4 @@
-# SAR-Trust — Model Training Guide
+﻿# SAR-Trust â€” Model Training Guide
 
 Training Date: 4 January 2027
 
@@ -40,7 +40,7 @@ Algorithm: Gradient Boosting Regressor
 Dataset: USGS River Measurements
 
 ```powershell
-python ml/training/train_forecast.py --data-dir "<USGS_DATA_PATH>" --value-column "<SI_VALUE_COLUMN>"
+python ml/training/train_forecast.py --data-dir "<USGS_DATA_PATH>" --value-column "value_si"
 python ml/evaluation/evaluate_forecast.py --data-dir "<USGS_DATA_PATH>" --split valid
 python ml/evaluation/evaluate_forecast.py --data-dir "<USGS_DATA_PATH>" --split test
 ```

@@ -8,7 +8,6 @@ import pandas as pd
 class SensorFeaturePipeline:
 
     def __init__(self, window_size=10):
-
         self.window_size = window_size
         self.history = {}
 
@@ -54,7 +53,7 @@ class SensorFeaturePipeline:
 
         rolling_std = (
             np.std(valid, ddof=1)
-            if len(valid) >= 2
+            if len(valid) == self.window_size
             else np.nan
         )
 
@@ -66,5 +65,4 @@ class SensorFeaturePipeline:
         }])
 
     def reset(self, sensor_id):
-
         self.history.pop(sensor_id, None)
