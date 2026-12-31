@@ -1,3 +1,4 @@
+﻿import LiveModelStatus from '../components/LiveModelStatus';
 import React, { useEffect, useRef, useState } from 'react';
 import { AlertOctagon, CheckCircle2, Layers, ShieldAlert, SlidersHorizontal } from 'lucide-react';
 import { useSimulation } from '../context/SimulationContext';
@@ -97,10 +98,11 @@ export function SarIntelligence() {
 
   return (
     <div className="space-y-6">
+      <LiveModelStatus type="sar" />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Archived Sentinel-1 SAR Verification · Simulated Forensics
+            Archived Sentinel-1 SAR Verification Â· Simulated Forensics
           </div>
           <h1 className="text-2xl font-display font-bold tracking-tight text-white">
             SAR Intelligence &amp; Trust Scoring
@@ -203,7 +205,7 @@ export function SarIntelligence() {
             </div>
             <div>
               <div className="font-sans text-slate-400 mb-0.5">Water Extent</div>
-              <div className="font-mono text-slate-100 tabular-nums">{activeSarScene.waterExtentKm2} km²</div>
+              <div className="font-mono text-slate-100 tabular-nums">{activeSarScene.waterExtentKm2} kmÂ²</div>
             </div>
             <div>
               <div className="font-sans text-slate-400 mb-0.5">Mean Sigma0</div>
@@ -309,3 +311,4 @@ export function SarIntelligence() {
     </div>
   );
 }
+

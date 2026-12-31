@@ -1,3 +1,4 @@
+﻿import LiveModelStatus from '../components/LiveModelStatus';
 import React, { useMemo, useState } from 'react';
 import { Circle, MapContainer, Polygon, Popup, TileLayer } from 'react-leaflet';
 import {
@@ -74,10 +75,11 @@ export function GeospatialForecasting() {
 
   return (
     <div className="space-y-6">
+      <LiveModelStatus type="forecast" />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Flood Risk &amp; Uncertainty · Simulated RF / XGBoost / QRF
+            Flood Risk &amp; Uncertainty Â· Simulated RF / XGBoost / QRF
           </div>
           <h1 className="text-2xl font-display font-bold tracking-tight text-white">Geospatial Forecasting</h1>
           <p className="text-sm font-sans text-slate-400 mt-1">
@@ -92,7 +94,7 @@ export function GeospatialForecasting() {
         <div className="p-4 rounded-xl bg-red-500/15 border border-red-500/45 flex items-start gap-3">
           <AlertOctagon className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
           <div className="text-xs font-sans text-red-100 leading-relaxed">
-            <strong className="text-red-300">Safe Abstain Active — Forecasting Disabled:</strong>{' '}
+            <strong className="text-red-300">Safe Abstain Active â€” Forecasting Disabled:</strong>{' '}
             Neither trustworthy primary ground observations nor verified archived SAR imagery are available.
             SAR-Trust withholds flood-risk predictions rather than issuing compromised or hallucinated outputs.
           </div>
@@ -106,7 +108,7 @@ export function GeospatialForecasting() {
             <div className="flex items-center gap-2 text-sm font-display font-semibold text-white">
               <MapIcon className="w-4 h-4 text-[#00D9FF]" />
               <span>
-                Brahmaputra Basin Sector B4 (<span className="font-mono text-xs text-slate-300">26.14°N, 91.74°E</span>)
+                Brahmaputra Basin Sector B4 (<span className="font-mono text-xs text-slate-300">26.14Â°N, 91.74Â°E</span>)
               </span>
             </div>
             <div className="flex items-center gap-2 text-xs font-sans">
@@ -250,3 +252,4 @@ export function GeospatialForecasting() {
     </div>
   );
 }
+

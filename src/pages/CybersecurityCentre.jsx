@@ -1,3 +1,4 @@
+﻿import LiveSystemStatus from '../components/LiveSystemStatus';
 import React from 'react';
 import { Lock, ShieldAlert, ShieldCheck, UserCheck } from 'lucide-react';
 import { useSimulation } from '../context/SimulationContext';
@@ -29,10 +30,11 @@ export function CybersecurityCentre() {
 
   return (
     <div className="space-y-6">
+      <LiveSystemStatus type="security" />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Security Operations Centre · Simulated Crypto &amp; RBAC
+            Security Operations Centre Â· Simulated Crypto &amp; RBAC
           </div>
           <h1 className="text-2xl font-display font-bold tracking-tight text-white">Cybersecurity Centre</h1>
           <p className="text-sm font-sans text-slate-400 mt-1">
@@ -256,3 +258,4 @@ export function CybersecurityCentre() {
     </div>
   );
 }
+

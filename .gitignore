@@ -262,3 +262,8 @@ ml/results/*
 *.pkl
 *.onnx
 __pycache__/
+backend/device_secret.key
+
+backend/demo_device_secret.key
+
+backend/device_secret.key

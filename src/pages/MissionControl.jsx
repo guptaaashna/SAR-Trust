@@ -1,3 +1,4 @@
+﻿import LiveGroundStation from '../components/LiveGroundStation';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -35,7 +36,7 @@ export function MissionControl() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Aerospace Mission Control · Simulated Telemetry
+            Aerospace Mission Control Â· Simulated Telemetry
           </div>
           <h1 className="text-2xl lg:text-3xl font-display font-bold tracking-tight text-white">
             SAR-Trust Mission Control
@@ -55,6 +56,9 @@ export function MissionControl() {
         </div>
       </div>
 
+      <LiveGroundStation />
+
+      <div className="text-xs font-mono text-slate-400">SIMULATED MISSION SCENARIO</div>
       {/* Top KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <motion.div
@@ -169,7 +173,7 @@ export function MissionControl() {
             </span>
             <span className="text-xs font-sans text-slate-300">
               TT&amp;C: <span className="font-mono text-[#00D9FF]">{scenario.ttcOnline ? 'LOCKED' : 'LOS'}</span>
-              {' · '}
+              {' Â· '}
               X-Band: <span className="font-mono text-[#00D9FF]">{scenario.payloadDownlinkOnline ? 'ACTIVE' : 'BUFFERED'}</span>
             </span>
           </div>
@@ -186,7 +190,7 @@ export function MissionControl() {
                 Spacecraft Subsystem Health
               </h2>
               <Link to="/health" className="text-xs font-sans font-medium text-[#00D9FF] hover:underline">
-                Details →
+                Details â†’
               </Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -316,3 +320,4 @@ export function MissionControl() {
     </div>
   );
 }
+

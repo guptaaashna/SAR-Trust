@@ -5,7 +5,7 @@ import secrets
 import time
 from pathlib import Path
 
-KEY_FILE = Path(__file__).parent / "device_secret.key"
+KEY_FILE = Path(__file__).parent / "demo_device_secret.key"
 
 if not KEY_FILE.exists():
     with KEY_FILE.open("x") as file:

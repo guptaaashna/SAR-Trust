@@ -1,3 +1,4 @@
+﻿import LiveSystemStatus from '../components/LiveSystemStatus';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownLeft, ArrowUpRight, Radio, ShieldCheck, WifiOff } from 'lucide-react';
@@ -13,10 +14,11 @@ export function CommunicationCentre() {
 
   return (
     <div className="space-y-6">
+      <LiveSystemStatus type="communication" />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Dual-Band Space-Ground Links · Simulated Channels
+            Dual-Band Space-Ground Links Â· Simulated Channels
           </div>
           <h1 className="text-2xl font-display font-bold tracking-tight text-white">Communication Centre</h1>
           <p className="text-sm font-sans text-slate-400 mt-1">
@@ -37,7 +39,7 @@ export function CommunicationCentre() {
               <div>
                 <h2 className="text-base font-display font-semibold text-white">TT&amp;C Channel (S-Band)</h2>
                 <div className="text-xs font-sans text-slate-400">
-                  <span className="font-mono">2.2 GHz</span> · Command Uplink &amp; Health Telemetry
+                  <span className="font-mono">2.2 GHz</span> Â· Command Uplink &amp; Health Telemetry
                 </div>
               </div>
             </div>
@@ -112,7 +114,7 @@ export function CommunicationCentre() {
               <div>
                 <h2 className="text-base font-display font-semibold text-white">Payload Downlink (X-Band)</h2>
                 <div className="text-xs font-sans text-slate-400">
-                  <span className="font-mono">8.2 GHz</span> · SAR Raw &amp; GRD Scene Transfer
+                  <span className="font-mono">8.2 GHz</span> Â· SAR Raw &amp; GRD Scene Transfer
                 </div>
               </div>
             </div>
@@ -175,7 +177,7 @@ export function CommunicationCentre() {
       {/* Communication Logs */}
       <div className="sar-panel rounded-xl p-5">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-display font-semibold text-white">Live Communication &amp; Packet Logs</h2>
+          <h2 className="text-sm font-display font-semibold text-white">Simulated Communication &amp; Packet Logs</h2>
           <span className="text-xs font-sans text-slate-400">
             Showing latest <span className="font-mono text-slate-200">{commLogs.length}</span> frames
           </span>
@@ -228,3 +230,5 @@ export function CommunicationCentre() {
     </div>
   );
 }
+
+
