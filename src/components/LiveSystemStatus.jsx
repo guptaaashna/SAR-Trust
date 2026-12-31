@@ -24,8 +24,13 @@ export default function LiveSystemStatus({ type }) {
     ["Fault Detection", data?.detected_status],
     ["System Action", data?.system_action],
     ["Transport Configuration", "MQTT over TLS"],
-    ["HMAC Authentication", "LIVE VERIFICATION PENDING"],
-    ["Replay Protection", "LIVE VERIFICATION PENDING"],
+    ["Latest Packet Decision", data?.security_status],
+    ["HMAC Authentication", data?.hmac_status],
+    ["Timestamp Verification", data?.timestamp_status],
+    ["Replay Protection", data?.replay_status],
+    ["Accepted Packets", data?.accepted_packets],
+    ["Blocked Packets", data?.blocked_packets],
+    ["Last Security Alert", data?.last_security_alert ?? (connected ? "NONE RECORDED" : null)],
     ["ML Detection", data?.ml_status],
     ["Data Source", data?.data_source]
   ];

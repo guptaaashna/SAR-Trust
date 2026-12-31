@@ -20,6 +20,13 @@ state = {
     "ml_prediction": None,
     "ml_confidence": None,
     "model_status": {},
+    "accepted_packets": 0,
+    "blocked_packets": 0,
+    "security_status": "WAITING",
+    "hmac_status": "NOT_VERIFIED",
+    "timestamp_status": "NOT_VERIFIED",
+    "replay_status": "NOT_VERIFIED",
+    "last_security_alert": None,
     "last_updated": None
 }
 

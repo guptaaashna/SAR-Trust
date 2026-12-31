@@ -79,6 +79,10 @@ class SecurityEngine:
 
         now = int(time.time())
 
+        print("ESP32 Timestamp:", timestamp)
+        print("Backend Timestamp:", now)
+        print("Clock Difference:", now - timestamp, "seconds")
+
         if abs(now - timestamp) > 60:
             return self.reject("Expired packet")
 

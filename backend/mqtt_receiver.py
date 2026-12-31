@@ -37,6 +37,21 @@ def security_alert(reason):
 
     blocked_packets += 1
 
+    update_state(
+        blocked_packets=blocked_packets,
+        security_status="BLOCKED",
+        last_security_alert=reason,
+        hmac_status="FAILED" if reason in (
+            "Invalid signature",
+            "Authentication or integrity failure"
+        ) else "NOT_REPORTED",
+        timestamp_status="FAILED" if reason in (
+            "Invalid timestamp", "Expired packet"
+        ) else "NOT_REPORTED",
+        replay_status="FAILED" if reason ==
+            "Replay attack detected" else "NOT_REPORTED"
+    )
+
     print("\nSECURITY ALERT")
     print("Packet BLOCKED:", reason)
     print("Total Blocked:", blocked_packets)
@@ -181,6 +196,15 @@ def on_message(client, userdata, msg):
             data["water_level_m"] = level
 
             accepted_packets += 1
+
+            update_state(
+                accepted_packets=accepted_packets,
+                blocked_packets=blocked_packets,
+                security_status="ACCEPTED",
+                hmac_status="VALID",
+                timestamp_status="VALID",
+                replay_status="PASSED"
+            )
 
             print("\nSECURITY VERIFICATION PASSED")
             print("HMAC: VALID")
