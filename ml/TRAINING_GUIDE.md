@@ -76,7 +76,7 @@ Features: VV, VH and VV minus VH.
 Training:
 
 ```powershell
-python ml/training/train_sar.py --data-dir "Training_Data/SAR"
+python ml/training/train_sar.py --data-dir "Training_Data/SAR/train"
 ```
 
 Validation:
