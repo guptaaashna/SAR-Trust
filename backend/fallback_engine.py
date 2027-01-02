@@ -1,5 +1,6 @@
 from sar_availability import SARAvailability
 
+
 class FallbackEngine:
 
     def __init__(self):
@@ -34,6 +35,13 @@ class FallbackEngine:
                 "reason": "Possible stuck sensor fault"
             }
 
+        if status == "SUSPECTED_SPIKE":
+            return {
+                "source": "UNVERIFIED",
+                "action": "VERIFY_SENSOR",
+                "reason": "Suspicious water level spike detected"
+            }
+
         if status == "NORMAL" and trust >= 80:
             return {
                 "source": "GROUND_SENSOR",
@@ -46,16 +54,3 @@ class FallbackEngine:
             "action": "WAIT",
             "reason": "Insufficient reliable data"
         }
-
-
-if __name__ == "__main__":
-
-    engine = FallbackEngine()
-
-    print(engine.decide("NORMAL", 100))
-    print(engine.decide("SUSPECTED_STUCK", 40))
-    print(engine.decide("COMMUNICATION_FAILURE", 0,
-                        True, 6, "GOOD"))
-    print(engine.decide("COMMUNICATION_FAILURE", 0,
-                        True, 48, "GOOD"))
-    print(engine.decide("COMMUNICATION_FAILURE", 0))
