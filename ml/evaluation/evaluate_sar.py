@@ -118,6 +118,10 @@ if __name__ == "__main__":
         type=Path,
         required=True
     )
-
+    parser.add_argument(
+        "--split",
+        choices=["valid", "test"],
+        default="valid"
+    )
     args = parser.parse_args()
-    evaluate(args.data_dir)
+    evaluate(Path(args.data_dir) / args.split)
