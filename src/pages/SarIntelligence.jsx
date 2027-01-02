@@ -1,5 +1,5 @@
 ﻿import LiveModelStatus from '../components/LiveModelStatus';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AlertOctagon, CheckCircle2, Layers, ShieldAlert, SlidersHorizontal } from 'lucide-react';
 import { useSimulation } from '../context/SimulationContext';
 import { StatusBadge } from '../components/StatusBadge';
