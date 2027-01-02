@@ -2,6 +2,8 @@ import paho.mqtt.client as mqtt
 import json
 import time
 import math
+from fault_verifier import FaultVerifier
+from reference_reader import ReferenceReader
 from threading import RLock
 from sar_metadata import SARMetadata
 
@@ -20,6 +22,8 @@ TIMEOUT = 10
 
 detector = FaultDetector()
 fallback = FallbackEngine()
+fault_verifier = FaultVerifier()
+reference_reader = ReferenceReader()
 sar_metadata = SARMetadata()
 ml_engine = MLInference()
 security = SecurityEngine()
@@ -228,6 +232,13 @@ def on_message(client, userdata, msg):
             last_received = time.monotonic()
 
             status, trust, reason = detector.detect(level)
+            reference_level, reference_verified = reference_reader.get_reference(SENSOR_ID)
+
+            status = fault_verifier.verify(status, level, reference_level, reference_verified)
+
+            if status == "CONFIRMED_STUCK":
+                trust = 0
+                reason = "Simulated reference confirms stuck sensor"
 
             ml_result = ml_engine.process_telemetry(data)
 

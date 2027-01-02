@@ -1,0 +1,8 @@
+{
+    "enabled": false,
+    "source": "SIMULATED_REFERENCE",
+    "sensor_id": "WL_001",
+    "reference_level_m": null,
+    "verified": false,
+    "timestamp": null
+}

@@ -9,7 +9,11 @@ class FallbackEngine:
     def decide(self, status, trust, available=False,
                age_hours=None, quality=None):
 
-        if status in ("COMMUNICATION_FAILURE", "SENSOR_FAILURE"):
+        if status in (
+    "COMMUNICATION_FAILURE",
+    "SENSOR_FAILURE",
+    "CONFIRMED_STUCK"
+):
 
             sar_status, reason = self.sar.check(
                 available, age_hours, quality
