@@ -124,4 +124,4 @@ if __name__ == "__main__":
         default="valid"
     )
     args = parser.parse_args()
-    evaluate(Path(args.data_dir) / args.split)
+    evaluate(Path(args.data_dir) if Path(args.data_dir).name in ("valid", "test") else Path(args.data_dir) / args.split)
