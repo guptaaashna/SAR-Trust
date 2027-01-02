@@ -28,7 +28,7 @@ const NAV_ITEMS = [
   { to: '/command', label: 'Command & Control', icon: Send },
   { to: '/health', label: 'Satellite Health', icon: Activity },
   { to: '/comms', label: 'Communication Centre', icon: Radio },
-  { to: '/sar', label: 'SAR Intelligence', icon: Layers },
+  { to: '/sar', label: 'SAR Fallback', icon: Layers },
   { to: '/security', label: 'Cybersecurity Centre', icon: ShieldAlert },
   { to: '/forecast', label: 'Geospatial Forecasting', icon: MapIcon },
   { to: '/analytics', label: 'Research Analytics', icon: BarChart3 },
@@ -175,7 +175,7 @@ export function Layout() {
             </div>
 
             <StatusBadge
-              label={`Mode: ${currentMode}`}
+              label={`Simulated Mode: ${currentMode}`}
               tone={currentMode}
               pulse={currentMode !== 'GROUND'}
             />
@@ -189,7 +189,7 @@ export function Layout() {
             {/* Global Scenario Selector */}
             <div className="flex items-center gap-2">
               <label htmlFor="global-scenario" className="text-xs font-sans text-slate-400 hidden sm:inline">
-                Scenario
+                Simulated Scenario
               </label>
               <select
                 id="global-scenario"
@@ -297,6 +297,9 @@ export function Layout() {
             }`}
           >
             <div className="flex items-center gap-2">
+              <span className="px-2 py-0.5 rounded border border-slate-600/70 bg-[#070B14]/60 text-[10px] font-mono text-slate-300">
+                SIMULATED SCENARIO
+              </span>
               <StatusBadge label={scenario.name} tone={scenario.severity} pulse />
               <span className="text-slate-200">{scenario.description}</span>
             </div>

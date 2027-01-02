@@ -34,17 +34,17 @@ export function SatelliteHealth() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Prognostics &amp; Health Management · Simulated ML
+            Simulated Prognostics &amp; Health Management / ML
           </div>
           <h1 className="text-2xl font-display font-bold tracking-tight text-white">
             Satellite Health &amp; Anomaly Detection
           </h1>
           <p className="text-sm font-sans text-slate-400 mt-1">
-            Real-time subsystem telemetry with simulated Isolation Forest and One-Class SVM early-warning detectors.
+            Simulated spacecraft subsystem telemetry, Isolation Forest and One-Class SVM early-warning detectors.
           </p>
         </div>
         <StatusBadge
-          label={scenario.earlyWarning ? 'Early Warning: SAR Fallback Staged' : 'PHM Nominal'}
+          label={scenario.earlyWarning ? 'Simulated Early Warning: Fallback Staged' : 'Simulated PHM Nominal'}
           tone={scenario.earlyWarning ? 'warning' : 'secure'}
           pulse={scenario.earlyWarning}
         />
@@ -55,7 +55,7 @@ export function SatelliteHealth() {
         <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
           <div className="text-xs font-sans text-amber-100 leading-relaxed">
-            <span className="font-semibold text-amber-300">Predictive Early Warning Active:</span>{' '}
+            <span className="font-semibold text-amber-300">Simulated Predictive Early Warning Active:</span>{' '}
             SAR fallback from verified archive is pre-staged. Per SAR-Trust policy, early warnings prepare fallback
             without replacing healthy primary ground observations until primary data becomes unavailable or untrustworthy.
           </div>
@@ -109,7 +109,7 @@ export function SatelliteHealth() {
         <div className="xl:col-span-4 sar-panel rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-display font-semibold text-white">
-              Simulated ML Fault Detectors
+              Simulated ML Fault Detector Metrics
             </h2>
             <span className="text-[11px] font-sans text-slate-400">PyOD / Sklearn (Sim)</span>
           </div>
@@ -149,7 +149,7 @@ export function SatelliteHealth() {
 
         <div className="xl:col-span-8 sar-panel rounded-xl p-5">
           <h2 className="text-sm font-display font-semibold text-white mb-3">
-            Degradation &amp; Anomaly Score Trends
+            Simulated Degradation &amp; Anomaly Score Trends
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-[260px]">
             <ResponsiveContainer width="100%" height="100%">

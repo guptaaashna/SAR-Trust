@@ -74,7 +74,6 @@ export function SimulationProvider({ children }) {
       : 'normal';
 
   const [scenarioId, setScenarioId] = useState(initialScenarioId);
-  const [sarValidationTestActive, setSarValidationTestActive] = useState(false);
   const [isRunning, setIsRunning] = useState(true);
   const [hasStarted, setHasStarted] = useState(true);
   const [tickCount, setTickCount] = useState(0);
@@ -111,7 +110,7 @@ export function SimulationProvider({ children }) {
       actor: 'TRUST_ENGINE',
       action: 'SAR_ARCHIVE_VERIFY',
       outcome: 'PASS',
-      detail: 'Verified 2 clean archived Sentinel-1 scenes; 1 suspect scene flagged for quarantine.',
+      detail: 'Verified 2 archived Sentinel-1 scenes for fallback readiness.',
     },
   ]);
   const [commLogs, setCommLogs] = useState([
@@ -177,24 +176,10 @@ export function SimulationProvider({ children }) {
     ]);
   };
 
-  // Compute evaluated SAR archive with any manual overrides or validation-lab tampering
+  // Evaluate archived SAR scenes for fallback readiness.
   const sarArchive = useMemo(() => {
-    return INITIAL_SAR_ARCHIVE.map((scene, idx) => {
-      const isReplayScenario = scenarioId === 'replay_attack';
-      const isValidationTamper = sarValidationTestActive;
-
-      const effectiveChecks = {
-        ...scene.securityChecks,
-        ...((isReplayScenario || isValidationTamper) && idx === 0
-          ? {
-              signatureValid: !isValidationTamper,
-              hashValid: !isValidationTamper,
-              replayValid: !isReplayScenario,
-            }
-          : {}),
-      };
-
-      const evaluation = computeWeightedTrustScore(scene.metrics, effectiveChecks);
+    return INITIAL_SAR_ARCHIVE.map((scene) => {
+      const evaluation = computeWeightedTrustScore(scene.metrics, scene.securityChecks);
       const manualDecision = sarOverrides[scene.id];
       // Mandatory security failures override manual or numerical acceptance
       const finalDecision = evaluation.mandatoryOverride
@@ -203,7 +188,6 @@ export function SimulationProvider({ children }) {
 
       return {
         ...scene,
-        securityChecks: effectiveChecks,
         trustScore: evaluation.score,
         rawScore: evaluation.rawScore,
         mandatoryOverride: evaluation.mandatoryOverride,
@@ -211,7 +195,7 @@ export function SimulationProvider({ children }) {
         decisionReason: evaluation.reason,
       };
     });
-  }, [scenarioId, sarOverrides, sarValidationTestActive]);
+  }, [sarOverrides]);
 
   const activeSarScene = useMemo(
     () => sarArchive.find((s) => s.id === activeSarId) || sarArchive[0],
@@ -241,9 +225,6 @@ export function SimulationProvider({ children }) {
     if (!SCENARIOS[newId]) return;
     const next = SCENARIOS[newId];
     setScenarioId(newId);
-    if (newId === 'normal') {
-      setSarValidationTestActive(false);
-    }
     setTelemetryHistory(buildInitialTelemetry(next));
     pushNotification(
       `Scenario: ${next.name}`,
@@ -354,7 +335,6 @@ export function SimulationProvider({ children }) {
     setIsRunning(false);
     setHasStarted(true);
     setScenarioId('normal');
-    setSarValidationTestActive(false);
     setSarOverrides({});
     setCommands(INITIAL_COMMANDS);
     setTelemetryHistory(buildInitialTelemetry(SCENARIOS.normal));
@@ -420,31 +400,6 @@ export function SimulationProvider({ children }) {
     );
   };
 
-  const runSarManipulationTest = () => {
-    setSarValidationTestActive(true);
-    pushNotification(
-      'SAR Validation Test: Tamper Probe',
-      'Simulated SAR manipulation injected in Cybersecurity Centre. Mandatory security override quarantined compromised probe.',
-      'threat'
-    );
-    pushAuditLog(
-      rbacRole.toUpperCase().replace(/\s+/g, '_'),
-      'SAR_MANIPULATION_VALIDATION',
-      'ALERT',
-      'Simulated SHA-256 & Ed25519 failure on SAR test probe; trust score overridden to QUARANTINE.'
-    );
-  };
-
-  const clearSarManipulationTest = () => {
-    setSarValidationTestActive(false);
-    pushAuditLog(
-      rbacRole.toUpperCase().replace(/\s+/g, '_'),
-      'SAR_VALIDATION_CLEARED',
-      'PASS',
-      'Cleared SAR manipulation validation probe; archive verification restored.'
-    );
-  };
-
   const markAllNotificationsRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   };
@@ -470,9 +425,6 @@ export function SimulationProvider({ children }) {
     activeSarScene,
     setActiveSarId,
     setSarDecision,
-    sarValidationTestActive,
-    runSarManipulationTest,
-    clearSarManipulationTest,
     currentMode,
     trustedSarAvailable,
     rbacRole,

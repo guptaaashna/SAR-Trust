@@ -36,13 +36,13 @@ export function MissionControl() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Aerospace Mission Control Â· Simulated Telemetry
+            Aerospace Mission Control · Simulated Telemetry
           </div>
           <h1 className="text-2xl lg:text-3xl font-display font-bold tracking-tight text-white">
             SAR-Trust Mission Control
           </h1>
           <p className="text-sm font-sans text-slate-400 mt-1 max-w-3xl leading-relaxed">
-            Trust-Aware SAR-Based Fallback Framework for Geospatial Forecasting Under Ground-Station Data Disruptions and Adversarial Data Manipulation.
+            Trust-Aware SAR-Based Fallback Framework for Geospatial Forecasting Under Ground-Station Disruptions and False Readings.
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -58,7 +58,7 @@ export function MissionControl() {
 
       <LiveGroundStation />
 
-      <div className="text-xs font-mono text-slate-400">SIMULATED MISSION SCENARIO</div>
+      <div className="text-xs font-mono text-slate-400">SIMULATED MISSION SCENARIO &amp; METRICS</div>
       {/* Top KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <motion.div
@@ -116,7 +116,7 @@ export function MissionControl() {
           className="sar-panel rounded-xl p-4 flex flex-col justify-between gap-3"
         >
           <div className="flex items-center justify-between text-xs font-sans text-slate-400">
-            <span>SAR Trust Score</span>
+            <span>Simulated SAR Fallback Trust</span>
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="flex items-baseline gap-2">
@@ -169,11 +169,11 @@ export function MissionControl() {
         <div className="xl:col-span-7 h-[430px] sar-panel sar-panel-cyan rounded-xl p-3.5 flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-2.5">
             <span className="text-sm font-display font-semibold text-white">
-              3D Orbital Telemetry &amp; Link Geometry
+              Simulated 3D Orbital Telemetry &amp; Link Geometry
             </span>
             <span className="text-xs font-sans text-slate-300">
               TT&amp;C: <span className="font-mono text-[#00D9FF]">{scenario.ttcOnline ? 'LOCKED' : 'LOS'}</span>
-              {' Â· '}
+              {' · '}
               X-Band: <span className="font-mono text-[#00D9FF]">{scenario.payloadDownlinkOnline ? 'ACTIVE' : 'BUFFERED'}</span>
             </span>
           </div>
@@ -190,7 +190,7 @@ export function MissionControl() {
                 Spacecraft Subsystem Health
               </h2>
               <Link to="/health" className="text-xs font-sans font-medium text-[#00D9FF] hover:underline">
-                Details â†’
+                Details →
               </Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -233,7 +233,7 @@ export function MissionControl() {
               <h2 className="text-sm font-display font-semibold text-white">
                 Live Mission Event Stream
               </h2>
-              <span className="text-xs font-sans text-slate-400">Real-time simulation</span>
+              <span className="text-xs font-sans text-slate-400">              Simulated mission events</span>
             </div>
             <div className="space-y-2 overflow-y-auto max-h-[195px] pr-1">
               {notifications.slice(0, 6).map((evt) => (
@@ -298,7 +298,7 @@ export function MissionControl() {
       {/* Quick Scenario Triggers */}
       <div className="sar-panel rounded-xl p-4">
         <div className="text-sm font-display font-semibold text-white mb-3">
-          Quick Scenario Injection
+          Quick Simulated Scenario Selection
         </div>
         <div className="flex flex-wrap gap-2">
           {Object.values(scenarios).map((sc) => (

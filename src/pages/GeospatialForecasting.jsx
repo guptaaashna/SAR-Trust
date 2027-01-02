@@ -79,14 +79,14 @@ export function GeospatialForecasting() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Flood Risk &amp; Uncertainty Â· Simulated RF / XGBoost / QRF
+            Flood Risk &amp; Uncertainty · Simulated RF / XGBoost / QRF
           </div>
           <h1 className="text-2xl font-display font-bold tracking-tight text-white">Geospatial Forecasting</h1>
           <p className="text-sm font-sans text-slate-400 mt-1">
-            Interactive flood-risk mapping and ensemble forecasts with automatic Ground, SAR Fallback, and Abstain mode switching.
+            Simulated flood-risk maps and ensemble forecasts with automatic Ground, SAR Fallback, and Abstain mode switching.
           </p>
         </div>
-        <StatusBadge label={`Forecast Mode: ${currentMode}`} tone={currentMode} pulse={currentMode !== 'GROUND'} />
+        <StatusBadge label={`Simulated Forecast Mode: ${currentMode}`} tone={currentMode} pulse={currentMode !== 'GROUND'} />
       </div>
 
       {/* Abstain Alert */}
@@ -94,7 +94,7 @@ export function GeospatialForecasting() {
         <div className="p-4 rounded-xl bg-red-500/15 border border-red-500/45 flex items-start gap-3">
           <AlertOctagon className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
           <div className="text-xs font-sans text-red-100 leading-relaxed">
-            <strong className="text-red-300">Safe Abstain Active â€” Forecasting Disabled:</strong>{' '}
+            <strong className="text-red-300">Safe Abstain Active — Simulated Forecasting Disabled:</strong>{' '}
             Neither trustworthy primary ground observations nor verified archived SAR imagery are available.
             SAR-Trust withholds flood-risk predictions rather than issuing compromised or hallucinated outputs.
           </div>
@@ -108,7 +108,7 @@ export function GeospatialForecasting() {
             <div className="flex items-center gap-2 text-sm font-display font-semibold text-white">
               <MapIcon className="w-4 h-4 text-[#00D9FF]" />
               <span>
-                Brahmaputra Basin Sector B4 (<span className="font-mono text-xs text-slate-300">26.14Â°N, 91.74Â°E</span>)
+                Simulated Flood Map · Brahmaputra Basin Sector B4 (<span className="font-mono text-xs text-slate-300">26.14°N, 91.74°E</span>)
               </span>
             </div>
             <div className="flex items-center gap-2 text-xs font-sans">
@@ -119,7 +119,7 @@ export function GeospatialForecasting() {
                   showSarLayer ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-[#C4B5FD]' : 'border-slate-700 text-slate-400'
                 }`}
               >
-                SAR Swath
+                SAR Fallback Swath
               </button>
               <button
                 type="button"
@@ -157,9 +157,9 @@ export function GeospatialForecasting() {
                 >
                   <Popup>
                     <div className="text-xs font-sans">
-                      <strong>Archived SAR Swath:</strong> <span className="font-mono">{activeSarScene.id}</span>
+                      <strong>Simulated SAR Fallback Archive:</strong> <span className="font-mono">{activeSarScene.id}</span>
                       <br />
-                      Trust Score: <span className="font-mono">{activeSarScene.trustScore.toFixed(1)}</span>
+                      Simulated Trust Score: <span className="font-mono">{activeSarScene.trustScore.toFixed(1)}</span>
                     </div>
                   </Popup>
                 </Circle>
@@ -194,7 +194,7 @@ export function GeospatialForecasting() {
         <div className="xl:col-span-5 flex flex-col gap-5">
           <div className="sar-panel rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
-              <h2 className="text-sm font-display font-semibold text-white">ERA5 Rainfall History (mm/day)</h2>
+              <h2 className="text-sm font-display font-semibold text-white">Simulated ERA5 Rainfall History (mm/day)</h2>
               <span className="text-xs font-sans text-slate-400">Simulated</span>
             </div>
             <div className="h-[140px]">
@@ -213,7 +213,7 @@ export function GeospatialForecasting() {
           <div className="sar-panel rounded-xl p-4 flex-1">
             <div className="flex items-center justify-between mb-2">
               <h2 className="text-sm font-display font-semibold text-white">
-                RF &amp; XGBoost Flood Risk + QRF Uncertainty
+                Simulated RF &amp; XGBoost Flood Risk + QRF Uncertainty
               </h2>
               <Layers className="w-4 h-4 text-[#8B5CF6]" />
             </div>

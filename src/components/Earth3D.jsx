@@ -219,6 +219,9 @@ export function Earth3D({ scenario, mode }) {
 
       {/* HUD Overlay */}
       <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center gap-2 pointer-events-none">
+        <span className="px-2.5 py-1 rounded-md bg-[#070B14]/85 border border-[#00D9FF]/30 text-[11px] font-mono text-[#00D9FF]">
+          SIMULATED SATELLITE / ORBIT
+        </span>
         <span className="px-2.5 py-1 rounded-md bg-[#070B14]/85 border border-slate-700/80 text-[11px] font-sans text-slate-200">
           LEO Orbit · <span className="font-mono">693 km</span> · Incl. <span className="font-mono">98.1°</span>
         </span>
@@ -231,13 +234,13 @@ export function Earth3D({ scenario, mode }) {
               : 'border-[#00D9FF]/40 text-[#00D9FF]'
           }`}
         >
-          Link Mode: {mode}
+          Simulated Link Mode: {mode}
         </span>
       </div>
 
       <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-slate-400 pointer-events-none">
         <span className="bg-[#070B14]/75 px-2 py-0.5 rounded">
-          GS-01: Brahmaputra Basin (<span className="font-mono">26.14°N, 91.74°E</span>)
+          Simulated GS-01: Brahmaputra Basin (<span className="font-mono">26.14°N, 91.74°E</span>)
         </span>
         <span className="bg-[#070B14]/75 px-2 py-0.5 rounded hidden sm:inline">
           Drag to orbit · Scroll to zoom

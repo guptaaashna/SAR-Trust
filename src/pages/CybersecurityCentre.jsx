@@ -6,7 +6,7 @@ import { StatusBadge } from '../components/StatusBadge';
 
 const ROLES = [
   { role: 'Mission Commander', perms: 'Command Uplink, Scenario Control, Quarantine Override' },
-  { role: 'SOC Analyst', perms: 'Attack Simulation, Quarantine Enforcement, Audit Review' },
+  { role: 'SOC Analyst', perms: 'Cybersecurity Simulation, Quarantine Enforcement, Audit Review' },
   { role: 'ML Researcher', perms: 'Forecast Inspection, Trust Weight Analysis, CSV Export' },
   { role: 'Read-Only Auditor', perms: 'Audit Log Inspection, Compliance Verification' },
 ];
@@ -20,9 +20,6 @@ export function CybersecurityCentre() {
     auditLogs,
     sarArchive,
     setSarDecision,
-    sarValidationTestActive,
-    runSarManipulationTest,
-    clearSarManipulationTest,
   } = useSimulation();
 
   const quarantinedScenes = sarArchive.filter((s) => s.decision === 'QUARANTINE');
@@ -34,11 +31,11 @@ export function CybersecurityCentre() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Security Operations Centre Â· Simulated Crypto &amp; RBAC
+            Security Operations Centre · Simulated Crypto &amp; RBAC
           </div>
           <h1 className="text-2xl font-display font-bold tracking-tight text-white">Cybersecurity Centre</h1>
           <p className="text-sm font-sans text-slate-400 mt-1">
-            Controlled adversarial attack simulator, CIA triad monitoring, TLS 1.3 / RBAC enforcement, and quarantine management.
+            Simulated ground-data and telemetry security scenarios, TLS 1.3 / RBAC controls, and fallback archive quarantine management.
           </p>
         </div>
         <StatusBadge
@@ -48,55 +45,38 @@ export function CybersecurityCentre() {
         />
       </div>
 
-      {/* Controlled Attack Simulator + CIA Triad */}
+      {/* Cybersecurity Simulator + CIA Triad */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <div className="xl:col-span-6 sar-panel rounded-xl p-5 flex flex-col justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-sm font-display font-semibold text-white">
               <ShieldAlert className="w-4 h-4 text-red-400" />
-              <span>Controlled Attack Simulator</span>
+              <span>Simulated Cybersecurity Scenarios</span>
             </div>
             <p className="text-xs font-sans text-slate-400 leading-relaxed">
-              Inject adversarial scenarios into the global simulation engine to observe cryptographic rejection, SAR fallback, or safe Abstain behavior.
+              Simulate false ground readings and telemetry replay attempts. SAR remains a fallback when primary ground data is unavailable or untrusted.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button
               type="button"
-              onClick={() => selectScenario('ground_manipulation')}
+              onClick={() => selectScenario('ground_false_readings')}
               className="p-3 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/35 text-left transition"
             >
-              <div className="text-xs font-sans font-semibold text-red-300">Inject Ground-Data Manipulation</div>
-              <div className="text-xs font-sans text-slate-400 mt-0.5">Triggers checksum mismatch &amp; SAR fallback</div>
-            </button>
-            <button
-              type="button"
-              onClick={sarValidationTestActive ? clearSarManipulationTest : runSarManipulationTest}
-              className={`p-3 rounded-lg border text-left transition ${
-                sarValidationTestActive
-                  ? 'bg-red-500/20 border-red-500 text-red-200'
-                  : 'bg-red-500/10 hover:bg-red-500/20 border-red-500/35'
-              }`}
-            >
-              <div className="text-xs font-sans font-semibold text-red-300">
-                {sarValidationTestActive ? 'Clear SAR Manipulation Test' : 'Test SAR Image Manipulation'}
-              </div>
-              <div className="text-xs font-sans text-slate-400 mt-0.5">
-                Research validation: SHA-256 &amp; trust override
-              </div>
+              <div className="text-xs font-sans font-semibold text-red-300">Simulate False Ground Readings</div>
+              <div className="text-xs font-sans text-slate-400 mt-0.5">Isolates untrusted ground feed; uses SAR as fallback</div>
             </button>
             <button
               type="button"
               onClick={() => selectScenario('replay_attack')}
               className="p-3 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-left transition"
             >
-              <div className="text-xs font-sans font-semibold text-amber-300">Inject Replay Attack</div>
+              <div className="text-xs font-sans font-semibold text-amber-300">Simulate Telemetry Replay</div>
               <div className="text-xs font-sans text-slate-400 mt-0.5">Duplicate nonce &amp; stale timestamp block</div>
             </button>
             <button
               type="button"
               onClick={() => {
-                clearSarManipulationTest();
                 selectScenario('normal');
               }}
               className="p-3 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/35 text-left transition"
@@ -110,7 +90,7 @@ export function CybersecurityCentre() {
         {/* CIA Triad + Controls */}
         <div className="xl:col-span-6 sar-panel rounded-xl p-5 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-display font-semibold text-white">CIA Triad &amp; Security Controls</h2>
+            <h2 className="text-sm font-display font-semibold text-white">Simulated CIA Triad &amp; Security Metrics</h2>
             <StatusBadge label={scenario.security.tlsActive ? 'TLS 1.3 Active' : 'TLS Degraded'} tone={scenario.security.tlsActive ? 'secure' : 'threat'} />
           </div>
 
@@ -203,7 +183,7 @@ export function CybersecurityCentre() {
                 >
                   <div className="min-w-0">
                     <div className="font-mono font-semibold text-red-300 break-all">{s.id}</div>
-                    <div className="font-sans text-slate-300 mt-0.5">{s.tamperType}</div>
+                    <div className="font-sans text-slate-300 mt-0.5">{s.decisionReason}</div>
                   </div>
                   <button
                     type="button"

@@ -18,7 +18,7 @@ export function CommunicationCentre() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Dual-Band Space-Ground Links Â· Simulated Channels
+            Dual-Band Space-Ground Links · Simulated Channels
           </div>
           <h1 className="text-2xl font-display font-bold tracking-tight text-white">Communication Centre</h1>
           <p className="text-sm font-sans text-slate-400 mt-1">
@@ -39,7 +39,7 @@ export function CommunicationCentre() {
               <div>
                 <h2 className="text-base font-display font-semibold text-white">TT&amp;C Channel (S-Band)</h2>
                 <div className="text-xs font-sans text-slate-400">
-                  <span className="font-mono">2.2 GHz</span> Â· Command Uplink &amp; Health Telemetry
+                  <span className="font-mono">2.2 GHz</span> · Command Uplink &amp; Health Telemetry
                 </div>
               </div>
             </div>
@@ -114,7 +114,7 @@ export function CommunicationCentre() {
               <div>
                 <h2 className="text-base font-display font-semibold text-white">Payload Downlink (X-Band)</h2>
                 <div className="text-xs font-sans text-slate-400">
-                  <span className="font-mono">8.2 GHz</span> Â· SAR Raw &amp; GRD Scene Transfer
+                  <span className="font-mono">8.2 GHz</span> · SAR Fallback Scene Transfer
                 </div>
               </div>
             </div>

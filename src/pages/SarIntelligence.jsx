@@ -1,11 +1,11 @@
 ﻿import LiveModelStatus from '../components/LiveModelStatus';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AlertOctagon, CheckCircle2, Layers, ShieldAlert, SlidersHorizontal } from 'lucide-react';
 import { useSimulation } from '../context/SimulationContext';
 import { StatusBadge } from '../components/StatusBadge';
 import { TRUST_WEIGHTS } from '../services/forecastService';
 
-function SarCompareCanvas({ scene, compareMode, sliderPct }) {
+function SarCompareCanvas({ sliderPct }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -55,16 +55,6 @@ function SarCompareCanvas({ scene, compareMode, sliderPct }) {
         ctx.strokeStyle = '#00D9FF';
         ctx.lineWidth = 2;
         ctx.stroke();
-      } else if (variant === 'MANIPULATED') {
-        ctx.fillStyle = 'rgba(5, 10, 20, 0.88)';
-        ctx.fill();
-        ctx.fillStyle = 'rgba(239, 68, 68, 0.42)';
-        ctx.fillRect(w * 0.38, h * 0.18, w * 0.32, h * 0.48);
-        ctx.strokeStyle = '#EF4444';
-        ctx.setLineDash([5, 4]);
-        ctx.lineWidth = 2;
-        ctx.strokeRect(w * 0.38, h * 0.18, w * 0.32, h * 0.48);
-        ctx.setLineDash([]);
       }
 
       ctx.restore();
@@ -72,20 +62,20 @@ function SarCompareCanvas({ scene, compareMode, sliderPct }) {
 
     const splitX = Math.round((sliderPct / 100) * w);
     drawLayer('ORIGINAL', 0, splitX);
-    drawLayer(compareMode, splitX, w - splitX);
+    drawLayer('PROCESSED', splitX, w - splitX);
 
     ctx.fillStyle = '#00D9FF';
     ctx.fillRect(splitX - 1, 0, 2, h);
-  }, [scene, compareMode, sliderPct]);
+  }, [sliderPct]);
 
   return (
     <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-[#070B14]">
       <canvas ref={canvasRef} width={720} height={300} className="w-full h-[260px] object-cover block" />
       <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#070B14]/85 border border-slate-700 text-[11px] font-sans text-slate-200">
-        Left: Original SAR (VV/VH)
+        Left: Original (Simulated SAR Preview)
       </div>
       <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded bg-[#070B14]/85 border border-[#00D9FF]/40 text-[11px] font-sans text-[#00D9FF]">
-        Right: {compareMode === 'PROCESSED' ? 'Processed' : 'Manipulated'}
+        Right: Processed SAR (Simulated)
       </div>
     </div>
   );
@@ -93,7 +83,6 @@ function SarCompareCanvas({ scene, compareMode, sliderPct }) {
 
 export function SarIntelligence() {
   const { sarArchive, activeSarScene, setActiveSarId, setSarDecision } = useSimulation();
-  const [compareMode, setCompareMode] = useState('PROCESSED');
   const [sliderPct, setSliderPct] = useState(50);
 
   return (
@@ -102,16 +91,20 @@ export function SarIntelligence() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-sans font-medium text-[#00D9FF] mb-1">
-            Archived Sentinel-1 SAR Verification Â· Simulated Forensics
+            SAR Fallback Archive · Simulated Verification
           </div>
           <h1 className="text-2xl font-display font-bold tracking-tight text-white">
-            SAR Intelligence &amp; Trust Scoring
+            SAR Fallback Readiness
           </h1>
           <p className="text-sm font-sans text-slate-400 mt-1">
-            Inspect archived SAR scenes, compare backscatter layers, and enforce weighted trust and mandatory security overrides.
+            Review verified archived scenes and their simulated trust scores. These assets are used only when primary ground data is unavailable or untrusted; the scores are not model inference.
           </p>
         </div>
         <StatusBadge label={`Active Scene: ${activeSarScene.decision}`} tone={activeSarScene.decision} />
+      </div>
+
+      <div className="px-4 py-3 rounded-lg bg-[#111D30] border border-slate-800 text-xs font-sans text-slate-300">
+        Simulated fallback archive and verification metrics · Not live SAR inference
       </div>
 
       {/* Archived SAR Gallery */}
@@ -155,30 +148,11 @@ export function SarIntelligence() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-sm font-display font-semibold text-white">
               <Layers className="w-4 h-4 text-[#00D9FF]" />
-              <span>SAR Backscatter Comparison Slider</span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-[#070B14] p-1 rounded-lg border border-slate-800">
-              {[
-                { key: 'PROCESSED', label: 'Processed' },
-                { key: 'MANIPULATED', label: 'Manipulated' },
-              ].map((m) => (
-                <button
-                  key={m.key}
-                  type="button"
-                  onClick={() => setCompareMode(m.key)}
-                  className={`px-2.5 py-1 rounded text-xs font-sans font-medium transition ${
-                    compareMode === m.key
-                      ? 'bg-[#00D9FF]/20 text-[#00D9FF]'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {m.label}
-                </button>
-              ))}
+              <span>Simulated SAR Fallback Backscatter Preview</span>
             </div>
           </div>
 
-          <SarCompareCanvas scene={activeSarScene} compareMode={compareMode} sliderPct={sliderPct} />
+          <SarCompareCanvas sliderPct={sliderPct} />
 
           <div className="flex items-center gap-3">
             <SlidersHorizontal className="w-4 h-4 text-slate-400 shrink-0" />
@@ -205,7 +179,7 @@ export function SarIntelligence() {
             </div>
             <div>
               <div className="font-sans text-slate-400 mb-0.5">Water Extent</div>
-              <div className="font-mono text-slate-100 tabular-nums">{activeSarScene.waterExtentKm2} kmÂ²</div>
+              <div className="font-mono text-slate-100 tabular-nums">{activeSarScene.waterExtentKm2} km²</div>
             </div>
             <div>
               <div className="font-sans text-slate-400 mb-0.5">Mean Sigma0</div>
@@ -218,7 +192,7 @@ export function SarIntelligence() {
         <div className="xl:col-span-5 sar-panel rounded-xl p-5 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-display font-semibold text-white">
-              Weighted Trust Evaluation
+              Simulated Fallback Trust Evaluation
             </h2>
             <span className="text-2xl font-mono font-bold text-white tabular-nums">
               {activeSarScene.trustScore.toFixed(1)}
