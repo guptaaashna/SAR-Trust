@@ -3,6 +3,7 @@ import json
 import time
 import math
 from threading import RLock
+from sar_metadata import SARMetadata
 
 from fault_detector import FaultDetector
 from fallback_engine import FallbackEngine
@@ -19,6 +20,7 @@ TIMEOUT = 10
 
 detector = FaultDetector()
 fallback = FallbackEngine()
+sar_metadata = SARMetadata()
 ml_engine = MLInference()
 security = SecurityEngine()
 
@@ -93,7 +95,8 @@ def on_disconnect(client, userdata, disconnect_flags,
         ml_engine.reset(SENSOR_ID)
 
         decision = fallback.decide(
-            "COMMUNICATION_FAILURE", 0
+            "COMMUNICATION_FAILURE", 0,
+            **sar_metadata.get_metadata()
         )
 
         update_state(
@@ -228,7 +231,10 @@ def on_message(client, userdata, msg):
 
             ml_result = ml_engine.process_telemetry(data)
 
-            decision = fallback.decide(status, trust)
+            decision = fallback.decide(
+                status, trust,
+                **sar_metadata.get_metadata()
+            )
 
             update_state(
                 sensor_id=SENSOR_ID,
@@ -297,7 +303,8 @@ def check_timeout():
             reason = "No valid telemetry for 10 seconds"
 
             decision = fallback.decide(
-                "COMMUNICATION_FAILURE", 0
+                "COMMUNICATION_FAILURE", 0,
+                **sar_metadata.get_metadata()
             )
 
             update_state(
